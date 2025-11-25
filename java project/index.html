@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Job Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Online Job Portal</h1>
+            <p>Find Your Dream Job or Hire Top Talent</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab(event, 'register')">Job Seeker</button>
+            <button class="tab" onclick="showTab(event, 'postJob')">Post Job</button>
+            <button class="tab" onclick="showTab(event, 'viewJobs')">View Jobs</button>
+            <button class="tab" onclick="showTab(event, 'applications')">Applications</button>
+            <button class="tab" onclick="showTab(event, 'dashboard')">Dashboard</button>
+        </div>
+
+        <!-- Job Seeker Registration -->
+        <div id="register" class="tab-content active">
+            <h2>Job Seeker Registration</h2>
+            <div id="registerAlert" class="alert"></div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="seekerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="seekerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone *</label>
+                    <input type="tel" id="seekerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Skills *</label>
+                    <input type="text" id="seekerSkills" placeholder="e.g., Java, Python, SQL" required>
+                </div>
+                <div class="form-group">
+                    <label>Experience (Years) *</label>
+                    <input type="number" id="seekerExp" min="0" max="50" value="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Qualification *</label>
+                    <select id="seekerQual" required>
+                        <option value="">Select Qualification</option>
+                        <option value="High School">High School</option>
+                        <option value="Bachelor's">Bachelor's Degree</option>
+                        <option value="Master's">Master's Degree</option>
+                        <option value="PhD">PhD</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Register</button>
+            </form>
+        </div>
+
+        <!-- Post Job -->
+        <div id="postJob" class="tab-content">
+            <h2>Post a New Job</h2>
+            <div id="postJobAlert" class="alert"></div>
+            <form id="jobForm">
+                <div class="form-group">
+                    <label>Company Name *</label>
+                    <input type="text" id="companyName" required>
+                </div>
+                <div class="form-group">
+                    <label>Job Title *</label>
+                    <input type="text" id="jobTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Location *</label>
+                    <input type="text" id="jobLocation" required>
+                </div>
+                <div class="form-group">
+                    <label>Salary Range *</label>
+                    <input type="text" id="jobSalary" placeholder="e.g., $60,000 - $80,000" required>
+                </div>
+                <div class="form-group">
+                    <label>Job Type *</label>
+                    <select id="jobType" required>
+                        <option value="">Select Type</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contract">Contract</option>
+                        <option value="Internship">Internship</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Requirements *</label>
+                    <textarea id="jobReq" required></textarea>
+                </div>
+                <button type="submit" class="btn">Post Job</button>
+            </form>
+        </div>
+
+        <!-- View Jobs -->
+        <div id="viewJobs" class="tab-content">
+            <h2>Available Jobs</h2>
+            <div id="viewJobsAlert" class="alert"></div>
+            <div class="jobs-grid" id="jobsGrid"></div>
+        </div>
+
+        <!-- Applications -->
+        <div id="applications" class="tab-content">
+            <h2>Job Applications</h2>
+            <div id="applicationsAlert" class="alert"></div>
+            <div class="table-container">
+                <table id="applicationsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Job Title</th>
+                            <th>Applicant</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="applicationsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="tab-content">
+            <h2>Dashboard Overview</h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="totalJobs">0</h3>
+                    <p>Total Jobs</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalSeekers">0</h3>
+                    <p>Job Seekers</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="totalApplications">0</h3>
+                    <p>Applications</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="pendingApplications">0</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+
+            <h3>Recent Jobs</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Job Title</th>
+                            <th>Location</th>
+                            <th>Type</th>
+                            <th>Salary</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recentJobsBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
